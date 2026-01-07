@@ -1,0 +1,83 @@
+
+services:
+  redis-7001:
+    image: redis:6-alpine  # 使用轻量的 alpine 版本
+    container_name: redis-7001
+    restart: always
+    ports:
+      - "7001:6379"
+    volumes:
+      - ./conf/redis.conf:/etc/redis/redis.conf
+      - ./data/7001:/data
+    command: redis-server /etc/redis/redis.conf
+    networks:
+      - redis-cluster-net
+
+  redis-7002:
+    image: redis:6-alpine
+    container_name: redis-7002
+    restart: always
+    ports:
+      - "7002:6379"
+    volumes:
+      - ./conf/redis.conf:/etc/redis/redis.conf
+      - ./data/7002:/data
+    command: redis-server /etc/redis/redis.conf
+    networks:
+      - redis-cluster-net
+
+  redis-7003:
+    image: redis:6-alpine
+    container_name: redis-7003
+    restart: always
+    ports:
+      - "7003:6379"
+    volumes:
+      - ./conf/redis.conf:/etc/redis/redis.conf
+      - ./data/7003:/data
+    command: redis-server /etc/redis/redis.conf
+    networks:
+      - redis-cluster-net
+
+  redis-7004:
+    image: redis:6-alpine
+    container_name: redis-7004
+    restart: always
+    ports:
+      - "7004:6379"
+    volumes:
+      - ./conf/redis.conf:/etc/redis/redis.conf
+      - ./data/7004:/data
+    command: redis-server /etc/redis/redis.conf
+    networks:
+      - redis-cluster-net
+
+  redis-7005:
+    image: redis:6-alpine
+    container_name: redis-7005
+    restart: always
+    ports:
+      - "7005:6379"
+    volumes:
+      - ./conf/redis.conf:/etc/redis/redis.conf
+      - ./data/7005:/data
+    command: redis-server /etc/redis/redis.conf
+    networks:
+      - redis-cluster-net
+
+  redis-7006:
+    image: redis:6-alpine
+    container_name: redis-7006
+    restart: always
+    ports:
+      - "7006:6379"
+    volumes:
+      - ./conf/redis.conf:/etc/redis/redis.conf
+      - ./data/7006:/data
+    command: redis-server /etc/redis/redis.conf
+    networks:
+      - redis-cluster-net
+
+networks:
+  redis-cluster-net:
+    driver: bridge
